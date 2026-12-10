@@ -1,7 +1,7 @@
 package com.pejoedev.mineqraftt;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.pejoedev.mineqraftt.config.MqttConfig;
 import com.pejoedev.mineqraftt.mqtt.MqttListener;
@@ -46,10 +46,10 @@ public final class MqttCommand {
 			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.then(Commands.literal("status").executes(MqttCommand::status))
 			.then(Commands.literal("subscribe")
-				.then(Commands.argument("topic", StringArgumentType.string()).executes(MqttCommand::subscribe)))
+				.then(Commands.argument("topic", StringArgument.string()).executes(MqttCommand::subscribe)))
 			.then(Commands.literal("publish")
-				.then(Commands.argument("topic", StringArgumentType.string())
-					.then(Commands.argument("message", StringArgumentType.greedyString()).executes(MqttCommand::publish)))));
+				.then(Commands.argument("topic", StringArgument.string())
+					.then(Commands.argument("message", StringArgument.greedyString()).executes(MqttCommand::publish)))));
 	}
 
 	private static int status(CommandContext<CommandSourceStack> context) {
@@ -69,7 +69,7 @@ public final class MqttCommand {
 
 	private static int subscribe(CommandContext<CommandSourceStack> context) {
 		CommandSourceStack source = context.getSource();
-		String topic = StringArgumentType.getString(context, "topic");
+		String topic = StringArgument.getString(context, "topic");
 		if (topic.isBlank()) {
 			source.sendFailure(Component.translatable("command.mineqraftt.empty_topic"));
 			return 0;
@@ -87,8 +87,8 @@ public final class MqttCommand {
 
 	private static int publish(CommandContext<CommandSourceStack> context) {
 		CommandSourceStack source = context.getSource();
-		String topic = StringArgumentType.getString(context, "topic");
-		String message = StringArgumentType.getString(context, "message");
+		String topic = StringArgument.getString(context, "topic");
+		String message = StringArgument.getString(context, "message");
 		if (topic.isBlank() || topic.contains("#") || topic.contains("+")) {
 			source.sendFailure(Component.translatable("command.mineqraftt.bad_publish_topic"));
 			return 0;
