@@ -14,12 +14,13 @@ import net.minecraft.world.inventory.MenuType;
 public class MineQrafTTClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		registerScreen(ModBlocks.TRANSMITTER_MENU);
-		registerScreen(ModBlocks.RECEIVER_MENU);
+		// Each registration needs its own factory object: the registry rejects duplicate values, and a
+		// method reference created at a single call site is one shared instance.
+		registerScreen(ModBlocks.TRANSMITTER_MENU, MqttScreen::new);
+		registerScreen(ModBlocks.RECEIVER_MENU, MqttScreen::new);
 	}
 
-	private static void registerScreen(MenuType<MqttMenu> type) {
-		MenuScreens.ScreenConstructor<MqttMenu, MqttScreen> factory = MqttScreen::new;
+	private static void registerScreen(MenuType<MqttMenu> type, MenuScreens.ScreenConstructor<MqttMenu, MqttScreen> factory) {
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN,
 			ResourceKey.create(ClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type)), factory);
 	}
