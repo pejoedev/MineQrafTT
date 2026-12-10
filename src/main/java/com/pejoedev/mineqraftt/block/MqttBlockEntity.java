@@ -30,10 +30,6 @@ public abstract class MqttBlockEntity extends BaseContainerBlockEntity {
 		return ItemNames.of(items.get(TOPIC_SLOT));
 	}
 
-	public String getMessage() {
-		return ItemNames.of(items.get(MESSAGE_SLOT));
-	}
-
 	protected abstract boolean isReceiver();
 
 	@Override

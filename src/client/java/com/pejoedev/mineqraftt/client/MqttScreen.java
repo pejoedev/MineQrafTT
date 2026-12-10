@@ -3,6 +3,7 @@ package com.pejoedev.mineqraftt.client;
 import com.pejoedev.mineqraftt.ItemNames;
 import com.pejoedev.mineqraftt.menu.MqttMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -39,14 +40,23 @@ public class MqttScreen extends AbstractContainerScreen<MqttMenu> {
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		super.extractLabels(graphics);
-		extractField(graphics, MqttMenu.TOPIC_SLOT_Y, "gui.mineqraftt.topic", menu.getTopicStack(), "gui.mineqraftt.topic.empty");
-		extractField(graphics, MqttMenu.MESSAGE_SLOT_Y, "gui.mineqraftt.message", menu.getMessageStack(),
-			menu.isReceiver() ? "gui.mineqraftt.message.any" : "gui.mineqraftt.message.empty");
+		extractField(graphics, MqttMenu.TOPIC_SLOT_Y, "gui.mineqraftt.topic",
+			ItemNames.of(menu.getTopicStack()), "gui.mineqraftt.topic.empty");
+		extractField(graphics, MqttMenu.MESSAGE_SLOT_Y, "gui.mineqraftt.message",
+			describeMessage(menu.getMessageStack()), menu.isReceiver() ? "gui.mineqraftt.message.any" : "gui.mineqraftt.message.empty");
 	}
 
-	private void extractField(GuiGraphicsExtractor graphics, int y, String labelKey, ItemStack stack, String emptyKey) {
+	/** Short summary of the item JSON that is sent: its id, plus a marker when it carries extra data. */
+	private static String describeMessage(ItemStack stack) {
+		String id = ItemNames.fullId(stack);
+		if (id.isEmpty()) return "";
+		if (stack.has(DataComponents.CUSTOM_NAME)) id += " \"" + stack.getHoverName().getString() + "\"";
+		if (stack.isEnchanted()) id += " +ench";
+		return id;
+	}
+
+	private void extractField(GuiGraphicsExtractor graphics, int y, String labelKey, String value, String emptyKey) {
 		graphics.text(font, Component.translatable(labelKey), TEXT_X, y - 1, LABEL_COLOR, false);
-		String value = ItemNames.of(stack);
 		if (value.isEmpty()) {
 			graphics.text(font, Component.translatable(emptyKey), TEXT_X, y + 9, HINT_COLOR, false);
 		} else {

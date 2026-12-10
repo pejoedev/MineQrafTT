@@ -1,5 +1,6 @@
 package com.pejoedev.mineqraftt.block;
 
+import com.pejoedev.mineqraftt.ItemJson;
 import com.pejoedev.mineqraftt.mqtt.MqttManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -10,11 +11,11 @@ public class MqttTransmitterBlockEntity extends MqttBlockEntity {
 		super(ModBlocks.TRANSMITTER_BLOCK_ENTITY, pos, state);
 	}
 
-	/** Publishes the configured message, if a topic is set. */
+	/** Publishes {"message": item JSON} ({"message": null} for an empty slot), if a topic is set. */
 	public void send() {
 		String topic = getTopic();
-		if (!topic.isEmpty()) {
-			MqttManager.publish(topic, getMessage());
+		if (!topic.isEmpty() && level != null) {
+			MqttManager.publish(topic, ItemJson.toMessage(getItem(MESSAGE_SLOT), level.registryAccess()));
 		}
 	}
 

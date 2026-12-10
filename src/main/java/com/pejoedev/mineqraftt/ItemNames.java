@@ -15,4 +15,10 @@ public final class ItemNames {
 		}
 		return BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
 	}
+
+	/** The full item id, e.g. "minecraft:oak_planks", or "" for an empty slot. */
+	public static String fullId(ItemStack stack) {
+		if (stack.isEmpty()) return "";
+		return BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+	}
 }
