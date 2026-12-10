@@ -3,7 +3,7 @@
 	"id": "mineqraftt",
 	"version": "${version}",
 	"name": "MineQrafTT",
-	"description": "Redstone-controlled MQTT. The MQTT Transmitter publishes a message when powered; the MQTT Receiver emits a redstone pulse when a message arrives. Topic and message come from the names of items placed in the block.",
+	"description": "Minecraft over MQTT: wireless redstone, redstone logging, package mail between worlds and chat recording, addressed with signed Postal Notes.",
 	"authors": [
 		"PejoeDev"
 	],

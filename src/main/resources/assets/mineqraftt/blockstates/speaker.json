@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "mineqraftt:block/speaker"
+    },
+    "powered=true": {
+      "model": "mineqraftt:block/speaker_on"
+    }
+  }
+}

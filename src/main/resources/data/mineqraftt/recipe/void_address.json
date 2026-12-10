@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:ender_eye",
+    "minecraft:ink_sac"
+  ],
+  "result": {
+    "id": "mineqraftt:void_address"
+  }
+}

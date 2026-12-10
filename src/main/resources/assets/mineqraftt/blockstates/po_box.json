@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "mineqraftt:block/po_box"
+    },
+    "powered=true": {
+      "model": "mineqraftt:block/po_box_on"
+    }
+  }
+}

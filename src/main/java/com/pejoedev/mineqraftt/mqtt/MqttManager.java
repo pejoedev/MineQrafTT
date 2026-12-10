@@ -44,6 +44,7 @@ public final class MqttManager {
 	private static MqttAsyncClient client;
 	private static int generation;
 	private static boolean running;
+	private static volatile boolean connected;
 
 	// Topic filter -> number of receivers using it. Written on the server thread, read on the executor.
 	private static final Map<String, Integer> SUBSCRIPTIONS = new ConcurrentHashMap<>();
@@ -85,14 +86,24 @@ public final class MqttManager {
 		});
 	}
 
+	/** Whether the broker connection is up right now. Blocks check this before using up items. */
+	public static boolean isConnected() {
+		return connected;
+	}
+
 	public static String applyPrefix(String topic) {
 		return MqttConfig.get().topicPrefix + topic;
 	}
 
 	// ---------------------------------------------------------------- publish
 
+	/** Publishes to a topic, adding the configured prefix. */
 	public static void publish(String topic, String payload) {
-		String fullTopic = applyPrefix(topic);
+		publishRaw(applyPrefix(topic), payload);
+	}
+
+	/** Publishes to a topic exactly as given, e.g. one a message was just received on (which already has the prefix). */
+	public static void publishRaw(String fullTopic, String payload) {
 		byte[] bytes = payload.getBytes(StandardCharsets.UTF_8);
 		EXECUTOR.execute(() -> {
 			if (client == null || !client.isConnected()) {
@@ -172,6 +183,7 @@ public final class MqttManager {
 			@Override
 			public void connectComplete(boolean reconnect, String serverURI) {
 				MineQrafTT.LOGGER.info("MQTT {} to {}", reconnect ? "reconnected" : "connected", serverURI);
+				connected = true;
 				// Clean sessions forget subscriptions, so (re)subscribe everything.
 				EXECUTOR.execute(() -> {
 					if (client == thisClient) SUBSCRIPTIONS.keySet().forEach(MqttManager::subscribe);
@@ -180,6 +192,7 @@ public final class MqttManager {
 
 			@Override
 			public void connectionLost(Throwable cause) {
+				connected = false;
 				MineQrafTT.LOGGER.warn("MQTT connection lost ({}); reconnecting automatically", cause.getMessage());
 			}
 
@@ -237,6 +250,7 @@ public final class MqttManager {
 		if (client == null) return;
 		MqttAsyncClient old = client;
 		client = null;
+		connected = false;
 		try {
 			if (old.isConnected()) old.disconnectForcibly(1000, 1000);
 		} catch (Exception ignored) {

@@ -1,6 +1,12 @@
 {
   "values": [
-    "mineqraftt:mqtt_transmitter",
-    "mineqraftt:mqtt_receiver"
+    "mineqraftt:transmitter",
+    "mineqraftt:receiver",
+    "mineqraftt:logger",
+    "mineqraftt:signer",
+    "mineqraftt:package_depot",
+    "mineqraftt:po_box",
+    "mineqraftt:voice_recorder",
+    "mineqraftt:speaker"
   ]
 }

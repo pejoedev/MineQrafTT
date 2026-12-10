@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "mineqraftt:block/signer"
+    },
+    "powered=true": {
+      "model": "mineqraftt:block/signer_on"
+    }
+  }
+}

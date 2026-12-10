@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "mineqraftt:block/package_depot"
+    },
+    "powered=true": {
+      "model": "mineqraftt:block/package_depot_on"
+    }
+  }
+}
