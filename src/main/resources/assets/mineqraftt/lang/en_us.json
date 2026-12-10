@@ -1,0 +1,14 @@
+{
+  "block.mineqraftt.mqtt_transmitter": "MQTT Transmitter",
+  "block.mineqraftt.mqtt_receiver": "MQTT Receiver",
+  "gui.mineqraftt.topic": "Topic",
+  "gui.mineqraftt.topic.empty": "(put an item here)",
+  "gui.mineqraftt.message": "Message",
+  "gui.mineqraftt.message.empty": "(sends an empty message)",
+  "gui.mineqraftt.message.any": "(any message)",
+  "config.mineqraftt.title": "MineQrafTT: MQTT Broker",
+  "config.mineqraftt.broker_url": "Broker URL (tcp://host:port or ssl://host:port)",
+  "config.mineqraftt.username": "Username (optional)",
+  "config.mineqraftt.password": "Password (optional)",
+  "config.mineqraftt.topic_prefix": "Topic prefix (optional, e.g. myworld/)"
+}

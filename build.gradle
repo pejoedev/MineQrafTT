@@ -4,11 +4,22 @@ plugins {
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+	mavenCentral()
+	maven {
+		name = "Terraformers"
+		url = "https://maven.terraformersmc.com/releases/"
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"mineqraftt" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
 }
 
 fabricApi {
@@ -25,6 +36,14 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// MQTT client, bundled inside the mod jar (jar-in-jar)
+	implementation "org.eclipse.paho:org.eclipse.paho.client.mqttv3:${project.paho_version}"
+	include "org.eclipse.paho:org.eclipse.paho.client.mqttv3:${project.paho_version}"
+
+	// Mod Menu is optional: only compiled against, and also available in the dev client
+	clientCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	clientRuntimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {

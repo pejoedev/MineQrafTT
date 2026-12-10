@@ -3,20 +3,23 @@
 	"id": "mineqraftt",
 	"version": "${version}",
 	"name": "MineQrafTT",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Redstone-controlled MQTT. The MQTT Transmitter publishes a message when powered; the MQTT Receiver emits a redstone pulse when a message arrives. Topic and message come from the names of items placed in the block.",
 	"authors": [
-		"Me!"
+		"PejoeDev"
 	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
+	"contact": {},
 	"license": "CC0-1.0",
 	"icon": "assets/mineqraftt/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
 			"com.pejoedev.mineqraftt.MineQrafTT"
+		],
+		"client": [
+			"com.pejoedev.mineqraftt.client.MineQrafTTClient"
+		],
+		"modmenu": [
+			"com.pejoedev.mineqraftt.client.ModMenuIntegration"
 		],
 		"fabric-datagen": [
 			"com.pejoedev.mineqraftt.MineQrafTTDataGenerator"
@@ -30,5 +33,8 @@
 		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
 	}
 }

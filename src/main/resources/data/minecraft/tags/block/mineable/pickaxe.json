@@ -1,0 +1,6 @@
+{
+  "values": [
+    "mineqraftt:mqtt_transmitter",
+    "mineqraftt:mqtt_receiver"
+  ]
+}

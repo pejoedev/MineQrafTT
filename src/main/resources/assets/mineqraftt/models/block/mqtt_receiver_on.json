@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "mineqraftt:block/mqtt_receiver_top_on",
+    "side": "mineqraftt:block/mqtt_side",
+    "bottom": "mineqraftt:block/mqtt_side"
+  }
+}

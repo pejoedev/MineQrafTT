@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "R": "minecraft:redstone_torch",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "IEI",
+    "IRI",
+    "III"
+  ],
+  "result": {
+    "id": "mineqraftt:mqtt_receiver"
+  }
+}
