@@ -9,12 +9,11 @@ import com.pejoedev.mineqraftt.machine.MachineBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * On a rising redstone edge, turns one Paper into a Subtitle of the newest chat message said within
+ * On a rising redstone edge, turns one Paper (or blank Subtitle) into a Subtitle of the newest chat message said within
  * {@link #RANGE} blocks that it has not recorded yet.
  */
 public class VoiceRecorderBlockEntity extends MachineBlockEntity {
@@ -33,7 +32,7 @@ public class VoiceRecorderBlockEntity extends MachineBlockEntity {
 	public void onRedstone(ServerLevel level, int power, boolean wasPowered) {
 		if (!isRisingEdge(power, wasPowered)) return;
 		ItemStack paper = getItem(PAPER);
-		if (!paper.is(Items.PAPER) || !getItem(OUTPUT).isEmpty()) return;
+		if (!machine.layout().kind(PAPER).accepts(paper) || !getItem(OUTPUT).isEmpty()) return;
 
 		ChatLog.Entry entry = ChatLog.latestNear(level.dimension(), Vec3.atCenterOf(worldPosition), RANGE, lastRecordedSeq);
 		if (entry == null) {

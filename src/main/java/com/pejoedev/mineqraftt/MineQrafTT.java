@@ -6,6 +6,7 @@ import com.pejoedev.mineqraftt.item.ModItems;
 import com.pejoedev.mineqraftt.machine.Machine;
 import com.pejoedev.mineqraftt.mqtt.MqttManager;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
@@ -27,10 +28,15 @@ public class MineQrafTT implements ModInitializer {
 
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> MqttManager.start());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			MqttCommand.clear();
 			MqttManager.stop();
 			ChatLog.clear();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> MqttManager.tick());
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			MqttManager.tick();
+			MqttCommand.tick(server);
+		});
+		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> MqttCommand.register(dispatcher));
 		ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> ChatLog.add(sender, message.signedContent()));
 	}
 

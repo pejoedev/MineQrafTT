@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "mineqraftt:block/voice_recorder_top_on",
+    "side": "mineqraftt:block/voice_recorder_side_offline",
+    "bottom": "mineqraftt:block/machine_bottom"
+  }
+}

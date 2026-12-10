@@ -1,5 +1,6 @@
 package com.pejoedev.mineqraftt.machine;
 
+import com.pejoedev.mineqraftt.item.ModComponents;
 import com.pejoedev.mineqraftt.item.ModItems;
 import com.pejoedev.mineqraftt.protocol.Addresses;
 import net.minecraft.tags.ItemTags;
@@ -17,7 +18,8 @@ public enum SlotKind {
 	ANY_NOTE(Addresses::isNote),
 	NAME_TAG(stack -> stack.is(Items.NAME_TAG)),
 	PACKAGE(stack -> stack.is(ItemTags.SHULKER_BOXES) || stack.is(ItemTags.BUNDLES) || stack.is(ModItems.SUBTITLE)),
-	PAPER(stack -> stack.is(Items.PAPER)),
+	/** Paper or a blank (unrecorded) Subtitle. */
+	PAPER(stack -> stack.is(Items.PAPER) || (stack.is(ModItems.SUBTITLE) && !stack.has(ModComponents.SUBTITLE))),
 	SUBTITLE(stack -> stack.is(ModItems.SUBTITLE)),
 	ITEM(stack -> true, false),
 	DUPLICATE_ORIGINAL(Duplication::isOriginal),

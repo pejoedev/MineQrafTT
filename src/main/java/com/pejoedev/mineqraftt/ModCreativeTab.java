@@ -17,8 +17,10 @@ public final class ModCreativeTab {
 			.title(Component.translatable("itemGroup.mineqraftt"))
 			.icon(() -> new ItemStack(Machine.TRANSMITTER.block()))
 			.displayItems((parameters, output) -> {
+				output.accept(new ItemStack(ModItems.GUIDE_BOOK));
 				for (Machine machine : Machine.values()) output.accept(new ItemStack(machine.block()));
 				output.accept(new ItemStack(ModItems.POSTAL_NOTE));
+				output.accept(new ItemStack(ModItems.SEALED_NOTE));
 				output.accept(new ItemStack(ModItems.VOID_ADDRESS));
 				output.accept(new ItemStack(ModItems.SUBTITLE));
 				output.accept(new ItemStack(ModItems.REALITY_SHARD));

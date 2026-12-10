@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "online=true,powered=false": {
+      "model": "mineqraftt:block/bulletin_board"
+    },
+    "online=true,powered=true": {
+      "model": "mineqraftt:block/bulletin_board_on"
+    },
+    "online=false,powered=false": {
+      "model": "mineqraftt:block/bulletin_board_offline"
+    },
+    "online=false,powered=true": {
+      "model": "mineqraftt:block/bulletin_board_offline_on"
+    }
+  }
+}

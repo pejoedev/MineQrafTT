@@ -3,11 +3,13 @@
     "mineqraftt:transmitter",
     "mineqraftt:receiver",
     "mineqraftt:logger",
+    "mineqraftt:inventory_scanner",
     "mineqraftt:signer",
     "mineqraftt:package_depot",
     "mineqraftt:po_box",
     "mineqraftt:voice_recorder",
     "mineqraftt:speaker",
+    "mineqraftt:bulletin_board",
     "mineqraftt:duplicator"
   ]
 }

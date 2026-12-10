@@ -91,6 +91,11 @@ public final class MqttManager {
 		return connected;
 	}
 
+	/** Number of distinct topic filters currently subscribed to. */
+	public static int subscriptionCount() {
+		return SUBSCRIPTIONS.size();
+	}
+
 	public static String applyPrefix(String topic) {
 		return MqttConfig.get().topicPrefix + topic;
 	}

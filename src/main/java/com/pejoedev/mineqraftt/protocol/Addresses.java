@@ -14,8 +14,13 @@ public final class Addresses {
 
 	private Addresses() {}
 
+	/** Postal Notes and Sealed Postal Notes: the notes that can send. */
 	public static boolean isPostalNote(ItemStack stack) {
-		return stack.is(ModItems.POSTAL_NOTE);
+		return stack.is(ModItems.POSTAL_NOTE) || stack.is(ModItems.SEALED_NOTE);
+	}
+
+	public static boolean isSealed(ItemStack stack) {
+		return stack.is(ModItems.SEALED_NOTE);
 	}
 
 	public static boolean isNote(ItemStack stack) {

@@ -57,6 +57,16 @@ public class PackageDepotBlockEntity extends MachineBlockEntity {
 		setStatus(STATUS_WAITING);
 	}
 
+	/** 7 while waiting for a PO Box, 15 once delivered (until the next send), 0 otherwise. */
+	@Override
+	public int comparatorSignal() {
+		return switch (status) {
+			case STATUS_WAITING -> 7;
+			case STATUS_DELIVERED -> 15;
+			default -> 0;
+		};
+	}
+
 	@Override
 	public void serverTick(ServerLevel level) {
 		if (pending != null && level.getGameTime() > pending.expiresAt()) {

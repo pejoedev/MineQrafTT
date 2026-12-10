@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "mineqraftt:block/inventory_scanner_top",
+    "side": "mineqraftt:block/inventory_scanner_side",
+    "bottom": "mineqraftt:block/machine_bottom"
+  }
+}

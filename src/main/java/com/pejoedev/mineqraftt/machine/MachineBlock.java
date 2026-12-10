@@ -1,7 +1,9 @@
 package com.pejoedev.mineqraftt.machine;
 
 import com.pejoedev.mineqraftt.machine.entity.SignerBlockEntity;
+import com.pejoedev.mineqraftt.mqtt.MqttManager;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,24 +28,38 @@ import org.jspecify.annotations.Nullable;
 public class MachineBlock extends BaseEntityBlock {
 	/** Whether the block is receiving redstone power. Used to detect rising edges. */
 	public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+	/** False while a networked machine has no MQTT connection: its side lights blink. Always true for local machines. */
+	public static final BooleanProperty ONLINE = BooleanProperty.create("online");
 
 	protected final Machine machine;
 
 	public MachineBlock(Properties properties, Machine machine) {
 		super(properties);
 		this.machine = machine;
-		registerDefaultState(stateDefinition.any().setValue(POWERED, false));
+		registerDefaultState(stateDefinition.any().setValue(POWERED, false).setValue(ONLINE, true));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(POWERED);
+		builder.add(POWERED, ONLINE);
+	}
+
+	@Override
+	protected boolean hasAnalogOutputSignal(BlockState state) {
+		return machine.hasComparatorOutput();
+	}
+
+	@Override
+	protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+		return level.getBlockEntity(pos) instanceof MachineBlockEntity be ? be.comparatorSignal() : 0;
 	}
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
 		// Being placed next to a power source does not count as a rising edge.
-		return defaultBlockState().setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
+		return defaultBlockState()
+			.setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()))
+			.setValue(ONLINE, !machine.networked() || MqttManager.isConnected());
 	}
 
 	@Override
@@ -55,7 +71,7 @@ public class MachineBlock extends BaseEntityBlock {
 	public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
 		if (level.isClientSide()) return null;
 		return (tickLevel, pos, tickState, be) -> {
-			if (be instanceof MachineBlockEntity machineEntity) machineEntity.serverTick((ServerLevel) tickLevel);
+			if (be instanceof MachineBlockEntity machineEntity) machineEntity.baseTick((ServerLevel) tickLevel);
 		};
 	}
 

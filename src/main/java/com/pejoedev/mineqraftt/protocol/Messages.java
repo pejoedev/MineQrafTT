@@ -13,6 +13,9 @@ import org.jspecify.annotations.Nullable;
  * Logger                    {"redstone":7,"sender":{...}}
  * Package Depot -> PO Box   {"package":{item json},"id":"&lt;uuid&gt;","sender":{...}}
  * PO Box -> Package Depot   {"ack":"&lt;package id&gt;","box":"&lt;box id&gt;"}
+ * Inventory Scanner         {"inventory":{"up":{"block":"minecraft:chest","items":[{"slot":0,"item":{...}}]}},"sender":{...}}
+ * your code -> Speaker      {"chat":"hello","name":"Bot"}
+ * your code -> Bulletin Board  {"text":"hello"}
  * Package Depot -> PO Box   {"granted":"&lt;package id&gt;","box":"&lt;box id&gt;"}
  * </pre>
  * Receivers only react to payloads with a "message" field.
@@ -27,6 +30,10 @@ public final class Messages {
 	public static final String GRANTED = "granted";
 	public static final String BOX = "box";
 	public static final String SENDER = "sender";
+	public static final String INVENTORY = "inventory";
+	public static final String CHAT = "chat";
+	public static final String NAME = "name";
+	public static final String TEXT = "text";
 
 	private Messages() {}
 
@@ -50,6 +57,13 @@ public final class Messages {
 		JsonObject o = new JsonObject();
 		o.add(PACKAGE, item);
 		o.addProperty(ID, id);
+		addSender(o, from);
+		return o.toString();
+	}
+
+	public static String inventory(JsonObject sides, @Nullable PostalAddress from) {
+		JsonObject o = new JsonObject();
+		o.add(INVENTORY, sides);
 		addSender(o, from);
 		return o.toString();
 	}

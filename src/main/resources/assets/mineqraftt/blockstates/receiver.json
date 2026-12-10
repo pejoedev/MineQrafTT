@@ -1,52 +1,196 @@
 {
   "variants": {
-    "power=0": {
+    "online=true,power=0,powered=false": {
       "model": "mineqraftt:block/receiver"
     },
-    "power=1": {
+    "online=true,power=0,powered=true": {
+      "model": "mineqraftt:block/receiver"
+    },
+    "online=true,power=1,powered=false": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=2": {
+    "online=true,power=1,powered=true": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=3": {
+    "online=true,power=2,powered=false": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=4": {
+    "online=true,power=2,powered=true": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=5": {
+    "online=true,power=3,powered=false": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=6": {
+    "online=true,power=3,powered=true": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=7": {
+    "online=true,power=4,powered=false": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=8": {
+    "online=true,power=4,powered=true": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=9": {
+    "online=true,power=5,powered=false": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=10": {
+    "online=true,power=5,powered=true": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=11": {
+    "online=true,power=6,powered=false": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=12": {
+    "online=true,power=6,powered=true": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=13": {
+    "online=true,power=7,powered=false": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=14": {
+    "online=true,power=7,powered=true": {
       "model": "mineqraftt:block/receiver_on"
     },
-    "power=15": {
+    "online=true,power=8,powered=false": {
       "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=8,powered=true": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=9,powered=false": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=9,powered=true": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=10,powered=false": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=10,powered=true": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=11,powered=false": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=11,powered=true": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=12,powered=false": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=12,powered=true": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=13,powered=false": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=13,powered=true": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=14,powered=false": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=14,powered=true": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=15,powered=false": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=true,power=15,powered=true": {
+      "model": "mineqraftt:block/receiver_on"
+    },
+    "online=false,power=0,powered=false": {
+      "model": "mineqraftt:block/receiver_offline"
+    },
+    "online=false,power=0,powered=true": {
+      "model": "mineqraftt:block/receiver_offline"
+    },
+    "online=false,power=1,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=1,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=2,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=2,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=3,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=3,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=4,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=4,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=5,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=5,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=6,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=6,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=7,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=7,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=8,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=8,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=9,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=9,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=10,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=10,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=11,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=11,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=12,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=12,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=13,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=13,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=14,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=14,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=15,powered=false": {
+      "model": "mineqraftt:block/receiver_offline_on"
+    },
+    "online=false,power=15,powered=true": {
+      "model": "mineqraftt:block/receiver_offline_on"
     }
   }
 }

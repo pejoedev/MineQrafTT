@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "mineqraftt:block/bulletin_board_top",
+    "side": "mineqraftt:block/bulletin_board_side",
+    "bottom": "mineqraftt:block/machine_bottom"
+  }
+}

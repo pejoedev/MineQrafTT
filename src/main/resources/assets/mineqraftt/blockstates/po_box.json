@@ -1,10 +1,16 @@
 {
   "variants": {
-    "powered=false": {
+    "online=true,powered=false": {
       "model": "mineqraftt:block/po_box"
     },
-    "powered=true": {
+    "online=true,powered=true": {
       "model": "mineqraftt:block/po_box_on"
+    },
+    "online=false,powered=false": {
+      "model": "mineqraftt:block/po_box_offline"
+    },
+    "online=false,powered=true": {
+      "model": "mineqraftt:block/po_box_offline_on"
     }
   }
 }

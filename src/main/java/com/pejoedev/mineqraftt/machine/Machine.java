@@ -24,30 +24,33 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.BiFunction;
 
+import static com.pejoedev.mineqraftt.machine.Machine.Flags.*;
 import static com.pejoedev.mineqraftt.machine.MachineLayout.slot;
 
 /** Every MQTT block: its id, GUI layout, block class and block entity. */
 public enum Machine {
-	TRANSMITTER("transmitter", MachineBlock::new, TransmitterBlockEntity::new,
+	TRANSMITTER("transmitter", NETWORKED, MachineBlock::new, TransmitterBlockEntity::new,
 		new MachineLayout(List.of(
 			slot(53, SlotKind.POSTAL_NOTE, "postal_notes"),
 			slot(107, SlotKind.ITEM, "message")), 0)),
-	RECEIVER("receiver", ReceiverBlock::new, ReceiverBlockEntity::new,
+	RECEIVER("receiver", NETWORKED, ReceiverBlock::new, ReceiverBlockEntity::new,
 		new MachineLayout(List.of(
 			slot(53, SlotKind.ANY_NOTE, "address"),
 			slot(107, SlotKind.ITEM, "filter")), 0)),
-	LOGGER("logger", MachineBlock::new, LoggerBlockEntity::new,
+	LOGGER("logger", NETWORKED, MachineBlock::new, LoggerBlockEntity::new,
 		new MachineLayout(List.of(slot(80, SlotKind.POSTAL_NOTE, "postal_note")), 0)),
-	SIGNER("signer", MachineBlock::new, SignerBlockEntity::new,
+	INVENTORY_SCANNER("inventory_scanner", NETWORKED, MachineBlock::new, InventoryScannerBlockEntity::new,
+		new MachineLayout(List.of(slot(80, SlotKind.POSTAL_NOTE, "postal_note")), 0)),
+	SIGNER("signer", LOCAL, MachineBlock::new, SignerBlockEntity::new,
 		new MachineLayout(List.of(
 			slot(35, SlotKind.NAME_TAG, "name_tag"),
 			slot(80, SlotKind.ANY_NOTE, "unsigned"),
 			slot(125, SlotKind.OUTPUT, "signed")), 0)),
-	PACKAGE_DEPOT("package_depot", MachineBlock::new, PackageDepotBlockEntity::new,
+	PACKAGE_DEPOT("package_depot", NETWORKED | COMPARATOR, MachineBlock::new, PackageDepotBlockEntity::new,
 		new MachineLayout(List.of(
 			slot(53, SlotKind.PACKAGE, "package"),
 			slot(107, SlotKind.POSTAL_NOTE, "postal_note")), PackageDepotBlockEntity.STATUS_COUNT)),
-	PO_BOX("po_box", MachineBlock::new, PoBoxBlockEntity::new,
+	PO_BOX("po_box", NETWORKED | COMPARATOR, MachineBlock::new, PoBoxBlockEntity::new,
 		new MachineLayout(List.of(
 			slot(17, SlotKind.ANY_NOTE, "address"),
 			slot(71, SlotKind.OUTPUT, null),
@@ -55,19 +58,33 @@ public enum Machine {
 			slot(107, SlotKind.OUTPUT, "mail"),
 			slot(125, SlotKind.OUTPUT, null),
 			slot(143, SlotKind.OUTPUT, null)), 0)),
-	VOICE_RECORDER("voice_recorder", MachineBlock::new, VoiceRecorderBlockEntity::new,
+	VOICE_RECORDER("voice_recorder", LOCAL, MachineBlock::new, VoiceRecorderBlockEntity::new,
 		new MachineLayout(List.of(
 			slot(53, SlotKind.PAPER, "paper"),
 			slot(107, SlotKind.OUTPUT, "subtitle")), VoiceRecorderBlockEntity.STATUS_COUNT)),
-	SPEAKER("speaker", MachineBlock::new, SpeakerBlockEntity::new,
-		new MachineLayout(List.of(slot(80, SlotKind.SUBTITLE, "subtitle")), 0)),
-	DUPLICATOR("duplicator", MachineBlock::new, DuplicatorBlockEntity::new,
+	SPEAKER("speaker", NETWORKED, MachineBlock::new, SpeakerBlockEntity::new,
+		new MachineLayout(List.of(
+			slot(53, SlotKind.ANY_NOTE, "address"),
+			slot(107, SlotKind.SUBTITLE, "subtitle")), 0)),
+	BULLETIN_BOARD("bulletin_board", NETWORKED, MachineBlock::new, BulletinBoardBlockEntity::new,
+		new MachineLayout(List.of(slot(80, SlotKind.ANY_NOTE, "address")), 0)),
+	DUPLICATOR("duplicator", LOCAL, MachineBlock::new, DuplicatorBlockEntity::new,
 		new MachineLayout(List.of(
 			slot(35, SlotKind.DUPLICATE_ORIGINAL, "original"),
 			slot(80, SlotKind.DUPLICATE_BLANK, "blank"),
 			slot(125, SlotKind.OUTPUT, "copies")), 0));
 
+	/** Flags per machine. In a nested class because enum constants can't use the enum's own static fields. */
+	static final class Flags {
+		static final int LOCAL = 0;
+		/** Talks to MQTT: its side lights blink while the connection is down. */
+		static final int NETWORKED = 1;
+		/** Has a comparator output, see {@link MachineBlockEntity#comparatorSignal()}. */
+		static final int COMPARATOR = 2;
+	}
+
 	private final String id;
+	private final int flags;
 	private final BiFunction<BlockBehaviour.Properties, Machine, ? extends MachineBlock> blockFactory;
 	private final BiFunction<BlockPos, BlockState, ? extends MachineBlockEntity> blockEntityFactory;
 	private final MachineLayout layout;
@@ -76,15 +93,18 @@ public enum Machine {
 	private BlockEntityType<MachineBlockEntity> blockEntityType;
 	private MenuType<MachineMenu> menuType;
 
-	Machine(String id, BiFunction<BlockBehaviour.Properties, Machine, ? extends MachineBlock> blockFactory,
+	Machine(String id, int flags, BiFunction<BlockBehaviour.Properties, Machine, ? extends MachineBlock> blockFactory,
 			BiFunction<BlockPos, BlockState, ? extends MachineBlockEntity> blockEntityFactory, MachineLayout layout) {
 		this.id = id;
+		this.flags = flags;
 		this.blockFactory = blockFactory;
 		this.blockEntityFactory = blockEntityFactory;
 		this.layout = layout;
 	}
 
 	public String id() { return id; }
+	public boolean networked() { return (flags & Flags.NETWORKED) != 0; }
+	public boolean hasComparatorOutput() { return (flags & Flags.COMPARATOR) != 0; }
 	public MachineLayout layout() { return layout; }
 	public MachineBlock block() { return block; }
 	public BlockEntityType<MachineBlockEntity> blockEntityType() { return blockEntityType; }

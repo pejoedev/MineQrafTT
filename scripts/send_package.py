@@ -118,8 +118,9 @@ def send_package(settings: Settings, item: dict, log=print):
     if result["box"]:
         log(f"Delivered to PO Box {result['box']}")
     else:
-        log(f"No PO Box answered within {settings.timeout:g}s. Check the topic (and topicPrefix), that the box has "
-            "an empty mail slot, and that the world is open and connected.")
+        log(f"No PO Box answered within {settings.timeout:g}s. Check that the world is not paused (singleplayer pauses "
+            "when Minecraft loses focus: press F3+P, or open to LAN), the topic (and topicPrefix), that the box has an "
+            "empty mail slot, and for a Sealed note the Sender UUID. The game log says why a box skipped a package.")
     return result["box"]
 
 
@@ -172,6 +173,7 @@ def run_window() -> int:
     tls = tk.BooleanVar(value=settings.tls)
     topic = tk.StringVar(value=settings.topic)
     sender = tk.StringVar(value=settings.sender_name)
+    sender_uuid = tk.StringVar(value=settings.sender_uuid)
 
     def row(r, label, widget, col=0, span=1):
         ttk.Label(form, text=label).grid(row=r, column=col, sticky="w", padx=(0, 6), pady=3)
@@ -183,7 +185,8 @@ def run_window() -> int:
     row(1, "Password", ttk.Entry(form, textvariable=password, show="*"), col=2)
     ttk.Checkbutton(form, text="TLS (e.g. port 8886)", variable=tls).grid(row=2, column=1, sticky="w", pady=3)
     row(3, "Topic", ttk.Entry(form, textvariable=topic), span=3)
-    row(4, "Sender name", ttk.Entry(form, textvariable=sender), span=3)
+    row(4, "Sender name", ttk.Entry(form, textvariable=sender))
+    row(4, "Sender UUID", ttk.Entry(form, textvariable=sender_uuid), col=2)
 
     ttk.Label(form, text="Package JSON (a whole Depot message or just an item)").grid(
         row=5, column=0, columnspan=4, sticky="w", pady=(8, 2))
@@ -226,7 +229,7 @@ def run_window() -> int:
             return
         current = Settings(host=host.get().strip(), port=port_number, username=username.get(), password=password.get(),
                            tls=tls.get(), topic=topic.get().strip(), sender_name=sender.get() or "send_package.py",
-                           sender_uuid=settings.sender_uuid, timeout=settings.timeout)
+                           sender_uuid=sender_uuid.get().strip() or Settings.sender_uuid, timeout=settings.timeout)
         save_settings(current)
         send_button.configure(state="disabled")
 

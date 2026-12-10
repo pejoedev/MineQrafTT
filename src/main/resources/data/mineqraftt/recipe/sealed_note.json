@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mineqraftt:postal_note",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "mineqraftt:sealed_note"
+  }
+}

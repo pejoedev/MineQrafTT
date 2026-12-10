@@ -1,10 +1,16 @@
 {
   "variants": {
-    "powered=false": {
+    "online=true,powered=false": {
       "model": "mineqraftt:block/package_depot"
     },
-    "powered=true": {
+    "online=true,powered=true": {
       "model": "mineqraftt:block/package_depot_on"
+    },
+    "online=false,powered=false": {
+      "model": "mineqraftt:block/package_depot_offline"
+    },
+    "online=false,powered=true": {
+      "model": "mineqraftt:block/package_depot_offline_on"
     }
   }
 }

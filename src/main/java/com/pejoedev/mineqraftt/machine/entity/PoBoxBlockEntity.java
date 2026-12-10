@@ -1,6 +1,8 @@
 package com.pejoedev.mineqraftt.machine.entity;
 
 import com.google.gson.JsonObject;
+import com.pejoedev.mineqraftt.MineQrafTT;
+import com.pejoedev.mineqraftt.item.PostalAddress;
 import com.pejoedev.mineqraftt.machine.Machine;
 import com.pejoedev.mineqraftt.machine.MachineBlockEntity;
 import com.pejoedev.mineqraftt.mqtt.MqttManager;
@@ -23,6 +25,7 @@ import java.util.UUID;
  * Listens for packages on its note's address. When one arrives and there is room, it answers with an "ack";
  * the items are put in the output slots once the depot grants the package to this box. Package ids are
  * remembered so the same package is never received twice. If powered when a package arrives, one note is destroyed.
+ * With a Sealed Postal Note, only packages from the player who signed that note are accepted.
  */
 public class PoBoxBlockEntity extends MachineBlockEntity {
 	private static final int NOTE = 0;
@@ -37,6 +40,21 @@ public class PoBoxBlockEntity extends MachineBlockEntity {
 
 	public PoBoxBlockEntity(BlockPos pos, BlockState state) {
 		super(Machine.PO_BOX, pos, state);
+	}
+
+	/** How full the mail slots are, like a chest: 0 when empty, 15 when every slot is full. */
+	@Override
+	public int comparatorSignal() {
+		float fullness = 0;
+		int slots = 0;
+		for (int i = 0; i < getContainerSize(); i++) {
+			if (i == NOTE) continue;
+			slots++;
+			ItemStack stack = getItem(i);
+			if (!stack.isEmpty()) fullness += (float) stack.getCount() / stack.getMaxStackSize();
+		}
+		if (fullness == 0) return 0;
+		return Math.min(15, 1 + (int) (fullness / slots * 14));
 	}
 
 	@Override
@@ -62,13 +80,38 @@ public class PoBoxBlockEntity extends MachineBlockEntity {
 	}
 
 	private void offer(ServerLevel level, String topic, String packageId, JsonObject message) {
-		if (seenIds.contains(packageId) || !hasEmptyOutput()) return;
+		if (seenIds.contains(packageId)) return; // also skips the box's own echo of a package it already took
+		if (!hasEmptyOutput()) {
+			skipped(packageId, "no empty mail slot");
+			return;
+		}
+		if (!acceptsSender(message)) {
+			skipped(packageId, "its sender is not the signer of this box's Sealed Postal Note");
+			return;
+		}
 		Optional<ItemStack> stack = PackageCodec.decode(message.get(Messages.PACKAGE), level.registryAccess());
-		if (stack.isEmpty() || stack.get().isEmpty()) return;
+		if (stack.isEmpty() || stack.get().isEmpty()) {
+			skipped(packageId, "the package could not be read");
+			return;
+		}
 
 		remember(packageId);
 		offers.put(packageId, new Offer(stack.get(), level.getGameTime() + OFFER_TICKS));
 		MqttManager.publishRaw(topic, Messages.ack(packageId, boxId));
+	}
+
+	private void skipped(String packageId, String reason) {
+		MineQrafTT.LOGGER.info("PO Box at {} skipped package {}: {}", worldPosition.toShortString(), packageId, reason);
+	}
+
+	/** A box with a Sealed Postal Note only accepts packages from the player who signed that note. */
+	private boolean acceptsSender(JsonObject message) {
+		ItemStack note = getItem(NOTE);
+		if (!Addresses.isSealed(note)) return true;
+		PostalAddress address = Addresses.addressOf(note);
+		JsonObject sender = message.has(Messages.SENDER) && message.get(Messages.SENDER).isJsonObject()
+			? message.getAsJsonObject(Messages.SENDER) : null;
+		return address != null && sender != null && address.senderUuid().equals(Messages.string(sender, "uuid"));
 	}
 
 	private void receive(ServerLevel level, String packageId) {

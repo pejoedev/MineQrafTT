@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -62,6 +63,23 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
 	public void onRedstone(ServerLevel level, int power, boolean wasPowered) {}
 
 	public void serverTick(ServerLevel level) {}
+
+	/** Comparator output (0-15), for machines with {@link Machine#hasComparatorOutput()}. */
+	public int comparatorSignal() {
+		return 0;
+	}
+
+	/** Called by the block every server tick: keeps the connection light up to date, then {@link #serverTick}. */
+	final void baseTick(ServerLevel level) {
+		if (machine.networked()) {
+			BlockState state = getBlockState();
+			boolean online = MqttManager.isConnected();
+			if (state.hasProperty(MachineBlock.ONLINE) && state.getValue(MachineBlock.ONLINE) != online) {
+				level.setBlock(worldPosition, state.setValue(MachineBlock.ONLINE, online), Block.UPDATE_CLIENTS);
+			}
+		}
+		serverTick(level);
+	}
 
 	@Override
 	public void onMqttMessage(String topic, String payload) {}
