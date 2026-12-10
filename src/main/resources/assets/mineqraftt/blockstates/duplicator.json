@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "mineqraftt:block/duplicator"
+    },
+    "powered=true": {
+      "model": "mineqraftt:block/duplicator_on"
+    }
+  }
+}

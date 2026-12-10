@@ -16,7 +16,7 @@ public final class ModItems {
 	public static final PostalNoteItem POSTAL_NOTE = register("postal_note", p -> new PostalNoteItem(p, false), new Item.Properties());
 	public static final PostalNoteItem VOID_ADDRESS = register("void_address", p -> new PostalNoteItem(p, true), new Item.Properties().rarity(Rarity.UNCOMMON));
 	public static final RealityShardItem REALITY_SHARD = register("reality_shard", RealityShardItem::new, new Item.Properties().rarity(Rarity.EPIC));
-	public static final SubtitleItem SUBTITLE = register("subtitle", SubtitleItem::new, new Item.Properties().stacksTo(1));
+	public static final SubtitleItem SUBTITLE = register("subtitle", SubtitleItem::new, new Item.Properties().stacksTo(16));
 
 	private static <T extends Item> T register(String name, Function<Item.Properties, T> factory, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, MineQrafTT.id(name));

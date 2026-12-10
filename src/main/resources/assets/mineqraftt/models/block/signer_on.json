@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
     "top": "mineqraftt:block/signer_top_on",
-    "side": "mineqraftt:block/machine_side",
-    "bottom": "mineqraftt:block/machine_side"
+    "side": "mineqraftt:block/signer_side_on",
+    "bottom": "mineqraftt:block/machine_bottom"
   }
 }

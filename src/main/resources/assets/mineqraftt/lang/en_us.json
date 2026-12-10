@@ -41,5 +41,11 @@
   "config.mineqraftt.broker_url": "Broker URL (tcp://host:port or ssl://host:port)",
   "config.mineqraftt.username": "Username (optional)",
   "config.mineqraftt.password": "Password (optional)",
-  "config.mineqraftt.topic_prefix": "Topic prefix (optional, e.g. myworld/)"
+  "config.mineqraftt.topic_prefix": "Topic prefix (optional, e.g. myworld/)",
+  "block.mineqraftt.duplicator": "Duplicator",
+  "slot.mineqraftt.message": "Message",
+  "slot.mineqraftt.filter": "Filter",
+  "slot.mineqraftt.original": "Original",
+  "slot.mineqraftt.blank": "Blank",
+  "slot.mineqraftt.copies": "Copies"
 }

@@ -8,7 +8,10 @@ import net.minecraft.world.item.Items;
 
 import java.util.function.Predicate;
 
-/** What a machine slot accepts. OUTPUT slots accept nothing from players or hoppers, but hoppers may pull from them. */
+/**
+ * What a machine slot accepts. OUTPUT slots accept nothing from players or hoppers, but hoppers may pull from them.
+ * ITEM slots (message and filter) take any item from players, but not from hoppers, so hoppers can't fill them by accident.
+ */
 public enum SlotKind {
 	POSTAL_NOTE(Addresses::isPostalNote),
 	ANY_NOTE(Addresses::isNote),
@@ -16,15 +19,28 @@ public enum SlotKind {
 	PACKAGE(stack -> stack.is(ItemTags.SHULKER_BOXES) || stack.is(ItemTags.BUNDLES) || stack.is(ModItems.SUBTITLE)),
 	PAPER(stack -> stack.is(Items.PAPER)),
 	SUBTITLE(stack -> stack.is(ModItems.SUBTITLE)),
+	ITEM(stack -> true, false),
+	DUPLICATE_ORIGINAL(Duplication::isOriginal),
+	DUPLICATE_BLANK(Duplication::isBlank),
 	OUTPUT(stack -> false);
 
 	private final Predicate<ItemStack> filter;
+	private final boolean hopperInsert;
 
 	SlotKind(Predicate<ItemStack> filter) {
+		this(filter, true);
+	}
+
+	SlotKind(Predicate<ItemStack> filter, boolean hopperInsert) {
 		this.filter = filter;
+		this.hopperInsert = hopperInsert;
 	}
 
 	public boolean accepts(ItemStack stack) {
 		return filter.test(stack);
+	}
+
+	public boolean acceptsFromHopper(ItemStack stack) {
+		return hopperInsert && accepts(stack);
 	}
 }

@@ -9,7 +9,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * The JSON messages the blocks exchange. Every payload is one JSON object; its fields say what it is:
  * <pre>
- * Transmitter -> Receiver   {"message":"signal","power":15,"sender":{"name":"Steve","uuid":"..."}}  (power 0 = off)
+ * Transmitter -> Receiver   {"message":{item json} or null,"power":15,"sender":{"name":"Steve","uuid":"..."}}  (power 0 = off)
  * Logger                    {"redstone":7,"sender":{...}}
  * Package Depot -> PO Box   {"package":{item json},"id":"&lt;uuid&gt;","sender":{...}}
  * PO Box -> Package Depot   {"ack":"&lt;package id&gt;","box":"&lt;box id&gt;"}
@@ -30,9 +30,10 @@ public final class Messages {
 
 	private Messages() {}
 
-	public static String signal(int power, @Nullable PostalAddress from) {
+	/** {@code message} is the message item as JSON, or JsonNull for an empty message slot. */
+	public static String signal(JsonElement message, int power, @Nullable PostalAddress from) {
 		JsonObject o = new JsonObject();
-		o.addProperty(MESSAGE, "signal");
+		o.add(MESSAGE, message);
 		o.addProperty(POWER, power);
 		addSender(o, from);
 		return o.toString();

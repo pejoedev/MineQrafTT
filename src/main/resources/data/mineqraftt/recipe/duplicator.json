@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:crafter",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "IPI",
+    "ICI",
+    "III"
+  ],
+  "result": {
+    "id": "mineqraftt:duplicator"
+  }
+}

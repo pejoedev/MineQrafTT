@@ -29,9 +29,13 @@ import static com.pejoedev.mineqraftt.machine.MachineLayout.slot;
 /** Every MQTT block: its id, GUI layout, block class and block entity. */
 public enum Machine {
 	TRANSMITTER("transmitter", MachineBlock::new, TransmitterBlockEntity::new,
-		new MachineLayout(List.of(slot(80, SlotKind.POSTAL_NOTE, "postal_notes")), 0)),
+		new MachineLayout(List.of(
+			slot(53, SlotKind.POSTAL_NOTE, "postal_notes"),
+			slot(107, SlotKind.ITEM, "message")), 0)),
 	RECEIVER("receiver", ReceiverBlock::new, ReceiverBlockEntity::new,
-		new MachineLayout(List.of(slot(80, SlotKind.ANY_NOTE, "address")), 0)),
+		new MachineLayout(List.of(
+			slot(53, SlotKind.ANY_NOTE, "address"),
+			slot(107, SlotKind.ITEM, "filter")), 0)),
 	LOGGER("logger", MachineBlock::new, LoggerBlockEntity::new,
 		new MachineLayout(List.of(slot(80, SlotKind.POSTAL_NOTE, "postal_note")), 0)),
 	SIGNER("signer", MachineBlock::new, SignerBlockEntity::new,
@@ -56,7 +60,12 @@ public enum Machine {
 			slot(53, SlotKind.PAPER, "paper"),
 			slot(107, SlotKind.OUTPUT, "subtitle")), VoiceRecorderBlockEntity.STATUS_COUNT)),
 	SPEAKER("speaker", MachineBlock::new, SpeakerBlockEntity::new,
-		new MachineLayout(List.of(slot(80, SlotKind.SUBTITLE, "subtitle")), 0));
+		new MachineLayout(List.of(slot(80, SlotKind.SUBTITLE, "subtitle")), 0)),
+	DUPLICATOR("duplicator", MachineBlock::new, DuplicatorBlockEntity::new,
+		new MachineLayout(List.of(
+			slot(35, SlotKind.DUPLICATE_ORIGINAL, "original"),
+			slot(80, SlotKind.DUPLICATE_BLANK, "blank"),
+			slot(125, SlotKind.OUTPUT, "copies")), 0));
 
 	private final String id;
 	private final BiFunction<BlockBehaviour.Properties, Machine, ? extends MachineBlock> blockFactory;

@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
     "top": "mineqraftt:block/receiver_top",
-    "side": "mineqraftt:block/machine_side",
-    "bottom": "mineqraftt:block/machine_side"
+    "side": "mineqraftt:block/receiver_side",
+    "bottom": "mineqraftt:block/machine_bottom"
   }
 }

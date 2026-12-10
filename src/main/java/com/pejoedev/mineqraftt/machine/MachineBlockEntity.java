@@ -147,7 +147,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
 
 	@Override
 	public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction direction) {
-		return canPlaceItem(slot, stack);
+		return machine.layout().kind(slot).acceptsFromHopper(stack);
 	}
 
 	@Override
