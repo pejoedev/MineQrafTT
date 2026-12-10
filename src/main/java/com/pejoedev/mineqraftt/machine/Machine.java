@@ -68,6 +68,20 @@ public enum Machine {
 			slot(107, SlotKind.SUBTITLE, "subtitle")), 0)),
 	BULLETIN_BOARD("bulletin_board", NETWORKED, MachineBlock::new, BulletinBoardBlockEntity::new,
 		new MachineLayout(List.of(slot(80, SlotKind.ANY_NOTE, "address")), 0)),
+	FAX_MACHINE("fax_machine", NETWORKED, MachineBlock::new, FaxMachineBlockEntity::new,
+		new MachineLayout(List.of(
+			slot(17, SlotKind.ANY_NOTE, "address"),
+			slot(53, SlotKind.DOCUMENT, "original"),
+			slot(89, SlotKind.PLAIN_PAPER, "paper"),
+			slot(125, SlotKind.OUTPUT, "printed"),
+			slot(143, SlotKind.OUTPUT, null)), FaxMachineBlockEntity.STATUS_COUNT)),
+	WRITING_STATION("writing_station", NETWORKED, WritingStationBlock::new, WritingStationBlockEntity::new,
+		new MachineLayout(List.of(
+			slot(17, SlotKind.ANY_NOTE, "address"),
+			slot(53, SlotKind.BOOK, null),
+			slot(71, SlotKind.INK_SAC, "ingredients"),
+			slot(89, SlotKind.FEATHER, null),
+			slot(125, SlotKind.WRITABLE_BOOK, "writing")), 0)),
 	DUPLICATOR("duplicator", LOCAL, MachineBlock::new, DuplicatorBlockEntity::new,
 		new MachineLayout(List.of(
 			slot(35, SlotKind.DUPLICATE_ORIGINAL, "original"),

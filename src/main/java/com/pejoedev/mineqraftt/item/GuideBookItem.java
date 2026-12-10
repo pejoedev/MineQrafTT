@@ -19,7 +19,7 @@ import java.util.stream.IntStream;
  * ("book.mineqraftt.guide.page.N.title" and ".body" in the language file), so the text is always current and translatable.
  */
 public class GuideBookItem extends Item {
-	public static final int PAGES = 20;
+	public static final int PAGES = 22;
 
 	public GuideBookItem(Properties properties) {
 		super(properties);

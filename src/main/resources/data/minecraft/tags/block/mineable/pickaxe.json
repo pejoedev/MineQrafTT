@@ -10,6 +10,8 @@
     "mineqraftt:voice_recorder",
     "mineqraftt:speaker",
     "mineqraftt:bulletin_board",
-    "mineqraftt:duplicator"
+    "mineqraftt:duplicator",
+    "mineqraftt:fax_machine",
+    "mineqraftt:writing_station"
   ]
 }

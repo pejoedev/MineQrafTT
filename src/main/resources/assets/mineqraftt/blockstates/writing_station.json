@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "full=false,online=true,powered=false": {
+      "model": "mineqraftt:block/writing_station"
+    },
+    "full=false,online=true,powered=true": {
+      "model": "mineqraftt:block/writing_station_on"
+    },
+    "full=false,online=false,powered=false": {
+      "model": "mineqraftt:block/writing_station_offline"
+    },
+    "full=false,online=false,powered=true": {
+      "model": "mineqraftt:block/writing_station_offline_on"
+    },
+    "full=true,online=true,powered=false": {
+      "model": "mineqraftt:block/writing_station"
+    },
+    "full=true,online=true,powered=true": {
+      "model": "mineqraftt:block/writing_station_on"
+    },
+    "full=true,online=false,powered=false": {
+      "model": "mineqraftt:block/writing_station_offline"
+    },
+    "full=true,online=false,powered=true": {
+      "model": "mineqraftt:block/writing_station_offline_on"
+    }
+  }
+}

@@ -1,7 +1,5 @@
 package com.pejoedev.mineqraftt.machine.entity;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import com.pejoedev.mineqraftt.machine.Machine;
 import com.pejoedev.mineqraftt.machine.MachineBlockEntity;
 import com.pejoedev.mineqraftt.protocol.Addresses;
@@ -41,22 +39,12 @@ public class BulletinBoardBlockEntity extends MachineBlockEntity {
 	@Override
 	public void onMqttMessage(String topic, String payload) {
 		if (isRemoved() || level == null) return;
-		String shown = textOf(payload);
+		String shown = Messages.textOf(payload);
 		if (shown.length() > MAX_LENGTH) shown = shown.substring(0, MAX_LENGTH) + "...";
 		if (shown.equals(text)) return;
 		text = shown;
 		setChanged();
 		level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
-	}
-
-	private static String textOf(String payload) {
-		JsonObject message = Messages.parse(payload);
-		if (message == null) return payload.trim();
-		for (String field : new String[] {Messages.TEXT, Messages.CHAT, Messages.MESSAGE}) {
-			JsonElement value = message.get(field);
-			if (value != null && value.isJsonPrimitive()) return value.getAsString();
-		}
-		return payload.trim();
 	}
 
 	@Override

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:ender_pearl",
+    "L": "minecraft:lectern"
+  },
+  "pattern": [
+    "IEI",
+    "ILI",
+    "III"
+  ],
+  "result": {
+    "id": "mineqraftt:writing_station"
+  }
+}

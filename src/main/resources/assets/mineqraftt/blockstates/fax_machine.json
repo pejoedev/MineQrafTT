@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "online=true,powered=false": {
+      "model": "mineqraftt:block/fax_machine"
+    },
+    "online=true,powered=true": {
+      "model": "mineqraftt:block/fax_machine_on"
+    },
+    "online=false,powered=false": {
+      "model": "mineqraftt:block/fax_machine_offline"
+    },
+    "online=false,powered=true": {
+      "model": "mineqraftt:block/fax_machine_offline_on"
+    }
+  }
+}

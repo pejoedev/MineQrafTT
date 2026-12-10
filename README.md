@@ -30,6 +30,8 @@ Every block and item has a crafting recipe and shows up in the recipe book. The 
 | Voice Recorder | Paper or blank Subtitle, output | On a rising redstone edge, records the newest chat message said within 16 blocks. |
 | Speaker | address, Subtitle | On a rising redstone edge, says one Subtitle in chat. With an address, it also says every `{"chat": ...}` message sent there. |
 | Bulletin Board | address | Shows the last text sent to its address on all four sides. |
+| Fax Machine | address, original, paper, 2 outputs | On a rising redstone edge, faxes a book, written book or recorded Subtitle to its address (the note isn't used up). Received faxes print onto Paper; a copy of a copy can't be faxed. |
+| Writing Station | address, book, ink sac, feather, book and quill | Crafts a Book and Quill and writes every received message into it. Gives power 1 downwards while writing (locks a hopper below); once full (100 pages) it powers the sides with 15 instead, and a hopper can take the book. |
 | Duplicator | original, blank, output | On a rising redstone edge, turns an original and a blank into 2 copies: Subtitle + Paper, renamed Name Tag + plain Name Tag, or signed note + unsigned note. |
 
 - **Hoppers** can fill input slots and empty output slots, but they can't fill message and filter slots.
@@ -91,6 +93,9 @@ From your own code:
   that item's JSON, or its name or id as text (`"oak_planks"`).
 - **Speaker:** `{"chat": "Hello!", "name": "Bot"}`, at most 5 per second per Speaker.
 - **Bulletin Board:** `{"text": "Hello!"}`. It also shows a `"chat"` or text `"message"` field, or else the whole message.
+- **Fax Machine:** `{"fax": "Some text"}` prints a written book titled "Fax".
+- **Writing Station:** any text in `"text"`, `"chat"` or `"message"` (or else the whole message) is appended, split into
+  pages of up to 256 characters.
 - **PO Box:** `scripts/send_package.py` delivers a package. Run it without arguments for a window.
 - **Sealed PO Box:** it only accepts a package whose `sender.uuid` is its signer's UUID. This keeps mail apart, but
   it isn't security: anyone on the broker can write any sender.

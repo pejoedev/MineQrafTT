@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Inventory;
 public class MineQrafTTClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		GuidePageMemory.init();
 		for (Machine machine : Machine.values()) {
 			Registry.register(BuiltInClientRegistries.MENU_SCREEN,
 				ResourceKey.create(ClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(machine.menuType())),

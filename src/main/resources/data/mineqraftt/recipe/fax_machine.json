@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:ender_pearl",
+    "D": "minecraft:dispenser"
+  },
+  "pattern": [
+    "IEI",
+    "IDI",
+    "III"
+  ],
+  "result": {
+    "id": "mineqraftt:fax_machine"
+  }
+}

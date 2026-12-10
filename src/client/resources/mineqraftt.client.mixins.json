@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "com.pejoedev.mineqraftt.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"BookViewScreenAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

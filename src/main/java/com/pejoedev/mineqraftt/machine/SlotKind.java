@@ -22,6 +22,13 @@ public enum SlotKind {
 	PAPER(stack -> stack.is(Items.PAPER) || (stack.is(ModItems.SUBTITLE) && !stack.has(ModComponents.SUBTITLE))),
 	SUBTITLE(stack -> stack.is(ModItems.SUBTITLE)),
 	ITEM(stack -> true, false),
+	PLAIN_PAPER(stack -> stack.is(Items.PAPER)),
+	/** What a Fax Machine can send: written books, books and quills, recorded Subtitles. */
+	DOCUMENT(Documents::isDocument),
+	BOOK(stack -> stack.is(Items.BOOK)),
+	INK_SAC(stack -> stack.is(Items.INK_SAC)),
+	FEATHER(stack -> stack.is(Items.FEATHER)),
+	WRITABLE_BOOK(stack -> stack.is(Items.WRITABLE_BOOK)),
 	DUPLICATE_ORIGINAL(Duplication::isOriginal),
 	DUPLICATE_BLANK(Duplication::isBlank),
 	OUTPUT(stack -> false);

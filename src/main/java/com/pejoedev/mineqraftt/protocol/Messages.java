@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable;
  * Inventory Scanner         {"inventory":{"up":{"block":"minecraft:chest","items":[{"slot":0,"item":{...}}]}},"sender":{...}}
  * your code -> Speaker      {"chat":"hello","name":"Bot"}
  * your code -> Bulletin Board  {"text":"hello"}
+ * Fax Machine -> Fax Machine  {"fax":{item json} or "text","fax_id":"...","sender":{...}}
  * Package Depot -> PO Box   {"granted":"&lt;package id&gt;","box":"&lt;box id&gt;"}
  * </pre>
  * Receivers only react to payloads with a "message" field.
@@ -34,6 +35,8 @@ public final class Messages {
 	public static final String CHAT = "chat";
 	public static final String NAME = "name";
 	public static final String TEXT = "text";
+	public static final String FAX = "fax";
+	public static final String FAX_ID = "fax_id";
 
 	private Messages() {}
 
@@ -68,6 +71,20 @@ public final class Messages {
 		return o.toString();
 	}
 
+	public static String fax(JsonElement document, String faxId, @Nullable PostalAddress from) {
+		JsonObject o = new JsonObject();
+		o.add(FAX, document);
+		o.addProperty(FAX_ID, faxId);
+		addSender(o, from);
+		return o.toString();
+	}
+
+	/** Name of the "sender" of a payload, or null. */
+	public static @Nullable String senderName(JsonObject o) {
+		JsonElement sender = o.get(SENDER);
+		return sender != null && sender.isJsonObject() ? string(sender.getAsJsonObject(), NAME) : null;
+	}
+
 	public static String ack(String packageId, String boxId) {
 		JsonObject o = new JsonObject();
 		o.addProperty(ACK, packageId);
@@ -88,6 +105,18 @@ public final class Messages {
 		sender.addProperty("name", from.senderName());
 		sender.addProperty("uuid", from.senderUuid());
 		o.add(SENDER, sender);
+	}
+
+	/** Readable text of a payload: its "text" or "chat" field, a text "message", or else the whole payload. */
+	public static String textOf(String payload) {
+		JsonObject message = parse(payload);
+		if (message != null) {
+			for (String field : new String[] {TEXT, CHAT, MESSAGE}) {
+				JsonElement value = message.get(field);
+				if (value != null && value.isJsonPrimitive()) return value.getAsString();
+			}
+		}
+		return payload.trim();
 	}
 
 	/** The payload as a JSON object, or null if it is not one. */
